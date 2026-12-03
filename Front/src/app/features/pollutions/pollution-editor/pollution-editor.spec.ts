@@ -3,10 +3,14 @@ import { provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { PollutionEditor } from './pollution-editor';
+import { provideStore } from '@ngxs/store';
+import { FavoritesState } from '../../../core/states/favorites/favorites.state';
 
 describe('PollutionEditor : saisie non enregistrée', () => {
   it('signale une modification du formulaire', async () => {
-    TestBed.configureTestingModule({ providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])] });
+    TestBed.configureTestingModule({
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideStore([FavoritesState]), provideRouter([])],
+    });
     const fixture = TestBed.createComponent(PollutionEditor);
     await fixture.whenStable();
 

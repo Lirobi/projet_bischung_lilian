@@ -1,0 +1,32 @@
+<header class="head">
+  <h1>Mes favoris</h1>
+  @if (favorites().length > 0) {
+    <app-button variant="outline" (click)="confirmingClear.set(true)">Vider tous mes favoris</app-button>
+  }
+</header>
+
+@if (favorites().length === 0) {
+  <p class="empty">Aucun favori enregistré</p>
+} @else {
+  <ul>
+    @for (p of favorites(); track p.id) {
+      <li class="card item">
+        <a class="item-link" [routerLink]="['/pollutions', p.id]">
+          <span class="tag">{{ typeLabels[p.type] }}</span>
+          <strong>{{ p.title }}</strong>
+          <span class="meta">{{ formatDate(p.observedAt) }} · {{ p.location }}</span>
+        </a>
+        <app-favorite-button [pollution]="p" />
+      </li>
+    }
+  </ul>
+}
+
+@if (confirmingClear()) {
+  <app-confirm-dialog
+    message="Vider tous mes favoris ?"
+    confirmLabel="Vider"
+    (confirmed)="clear()"
+    (cancelled)="confirmingClear.set(false)"
+  />
+}

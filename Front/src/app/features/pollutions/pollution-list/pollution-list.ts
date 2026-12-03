@@ -1,6 +1,7 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, OnInit, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { Store } from '@ngxs/store';
 import {
   POLLUTION_TYPES,
   POLLUTION_TYPE_LABELS,
@@ -8,7 +9,9 @@ import {
   PollutionType,
 } from '../../../core/models/pollution.model';
 import { PollutionApi } from '../../../core/services/pollution-api';
+import { RemoveFavorite } from '../../../core/states/favorites/favorites.actions';
 import { formatDateFr } from '../../../shared/format';
+import { FavoriteButton } from '../../favorites/favorite-button';
 import { Alert } from '../../../shared/ui/alert';
 import { Button } from '../../../shared/ui/button';
 import { ConfirmDialog } from '../../../shared/ui/confirm-dialog';
@@ -19,12 +22,13 @@ import { EMPTY_FILTER, PollutionFilter, filterPollutions, isFilterActive } from 
 @Component({
   selector: 'app-pollution-list',
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [RouterLink, Alert, Button, ConfirmDialog],
+  imports: [RouterLink, Alert, Button, ConfirmDialog, FavoriteButton],
   templateUrl: './pollution-list.html',
   styleUrl: './pollution-list.css',
 })
 export class PollutionList implements OnInit {
   private readonly api = inject(PollutionApi);
+  private readonly store = inject(Store);
 
   protected readonly types = POLLUTION_TYPES;
   protected readonly typeLabels = POLLUTION_TYPE_LABELS;
@@ -68,6 +72,7 @@ export class PollutionList implements OnInit {
     this.api.delete(pollution.id).subscribe({
       next: () => {
         this.pollutions.update((list) => list.filter((p) => p.id !== pollution.id));
+        this.store.dispatch(new RemoveFavorite(pollution.id));
         this.deletingId.set(null);
       },
       error: (error: HttpErrorResponse) => {
