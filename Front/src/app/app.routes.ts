@@ -7,6 +7,11 @@ export const routes: Routes = [
   { path: '', pathMatch: 'full', redirectTo: 'pollutions' },
   { path: 'pollutions', loadChildren: () => import('./features/pollutions/pollutions.routes').then((m) => m.POLLUTION_ROUTES) },
   {
+    path: 'favoris',
+    loadComponent: () => import('./features/favorites/favorites-page').then((m) => m.FavoritesPage),
+    title: 'Mes favoris',
+  },
+  {
     path: 'inscription',
     loadComponent: () => import('./features/sign-up/sign-up-page').then((m) => m.SignUpPage),
     title: 'Inscription',

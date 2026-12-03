@@ -43,6 +43,13 @@ L'application est servie sur `http://localhost:4200` et appelle l'API sur `http:
 - `unsavedChangesGuard` (`canDeactivate`) demande confirmation avant de quitter l'éditeur de pollution avec une saisie non enregistrée.
 - Tous les composants sont en `ChangeDetectionStrategy.OnPush`, leur état passe par des signals.
 
+## Favoris (TP06)
+
+- State NGXS `src/app/core/states/favorites/` : actions `AddFavorite`, `RemoveFavorite`, `ClearFavorites`, `ToggleFavorite`, sélecteurs `getFavorites`, `countFavorites`, `isFavorite`.
+- Étoile sur la liste et le détail, badge dans l'en-tête, page `/favoris` avec purge confirmée.
+- `withNgxsStoragePlugin({ keys: ['favorites'] })` garde les favoris dans le localStorage.
+- Un favori est retiré quand sa pollution est supprimée, et mis à jour quand elle est modifiée.
+
 ## Production
 
 Le front est construit avec `src/environments/environment.ts`, qui pointe vers l'API en production :
