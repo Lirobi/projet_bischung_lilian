@@ -126,6 +126,19 @@ ul {
   color: var(--foreground-muted);
 }
 
+/* Sur téléphone, les boutons passent sous le texte. */
+@media (max-width: 479px) {
+  .item {
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.5rem;
+  }
+
+  .item-link {
+    flex-basis: 100%;
+  }
+}
+
 app-alert app-button {
   display: block;
   margin-top: 0.75rem;

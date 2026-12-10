@@ -1,10 +1,13 @@
 import { HttpErrorResponse } from '@angular/common/http';
 import { ChangeDetectionStrategy, Component, OnInit, inject, input, signal, viewChild } from '@angular/core';
 import { Router } from '@angular/router';
+import { Store } from '@ngxs/store';
 import { finalize } from 'rxjs';
 import { PollutionInput } from '../../../core/models/pollution.model';
 import { HasUnsavedChanges } from '../../../core/guards/unsaved-changes';
 import { PollutionApi } from '../../../core/services/pollution-api';
+import { AddFavorite, RemoveFavorite } from '../../../core/states/favorites/favorites.actions';
+import { FavoritesState } from '../../../core/states/favorites/favorites.state';
 import { Alert } from '../../../shared/ui/alert';
 import { httpErrorMessage } from '../http-error-message';
 import { PollutionForm } from '../pollution-form/pollution-form';
@@ -46,6 +49,7 @@ export class PollutionEditor implements OnInit, HasUnsavedChanges {
   readonly id = input<string>();
 
   private readonly api = inject(PollutionApi);
+  private readonly store = inject(Store);
   private readonly router = inject(Router);
 
   protected readonly initial = signal<PollutionInput | null>(null);
@@ -81,6 +85,10 @@ export class PollutionEditor implements OnInit, HasUnsavedChanges {
     request.pipe(finalize(() => this.saving.set(false))).subscribe({
       next: (saved) => {
         this.saved = true;
+        // Le store garde une copie de la pollution : on la met à jour si elle est en favori.
+        if (this.store.selectSnapshot(FavoritesState.isFavorite)(saved.id)) {
+          this.store.dispatch([new RemoveFavorite(saved.id), new AddFavorite(saved)]);
+        }
         this.router.navigate(['/pollutions', saved.id]);
       },
       error: (error: HttpErrorResponse) => this.saveError.set(httpErrorMessage(error)),

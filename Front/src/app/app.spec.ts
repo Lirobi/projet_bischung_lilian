@@ -7,6 +7,8 @@ import { Router } from '@angular/router';
 import { App } from './app';
 import { routes } from './app.routes';
 import { Auth } from './core/services/auth';
+import { provideStore } from '@ngxs/store';
+import { FavoritesState } from './core/states/favorites/favorites.state';
 
 describe('App routes', () => {
   beforeEach(() => {
@@ -15,6 +17,7 @@ describe('App routes', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
+        provideStore([FavoritesState]),
         provideRouter(routes, withComponentInputBinding()),
       ],
     });
@@ -60,7 +63,13 @@ describe('App routes', () => {
   });
 
   it('renvoie un utilisateur connecté de /connexion vers /pollutions', async () => {
-    TestBed.inject(Auth).login({ id: 1, login: 'ada', lastName: 'L', firstName: 'A', email: 'a@b.fr' });
+    TestBed.inject(Auth).login({
+      id: 1,
+      login: 'ada',
+      lastName: 'L',
+      firstName: 'A',
+      email: 'a@b.fr',
+    });
     const harness = await RouterTestingHarness.create();
     await harness.navigateByUrl('/connexion');
 
@@ -72,7 +81,12 @@ describe('En-tête', () => {
   beforeEach(() => {
     sessionStorage.clear();
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter(routes)],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        provideStore([FavoritesState]),
+        provideRouter(routes),
+      ],
     });
   });
 

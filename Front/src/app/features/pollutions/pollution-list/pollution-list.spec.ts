@@ -5,6 +5,8 @@ import { provideRouter } from '@angular/router';
 import { environment } from '../../../../environments/environment';
 import { Pollution } from '../../../core/models/pollution.model';
 import { PollutionList } from './pollution-list';
+import { provideStore } from '@ngxs/store';
+import { FavoritesState } from '../../../core/states/favorites/favorites.state';
 
 describe('PollutionList', () => {
   const url = `${environment.apiUrl}/pollutions`;
@@ -31,7 +33,7 @@ describe('PollutionList', () => {
 
   beforeEach(async () => {
     TestBed.configureTestingModule({
-      providers: [provideHttpClient(), provideHttpClientTesting(), provideRouter([])],
+      providers: [provideHttpClient(), provideHttpClientTesting(), provideStore([FavoritesState]), provideRouter([])],
     });
     fixture = TestBed.createComponent(PollutionList);
     el = fixture.nativeElement;

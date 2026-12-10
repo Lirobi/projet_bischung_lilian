@@ -68,6 +68,7 @@
             <strong>{{ p.title }}</strong>
             <span class="meta">{{ formatDate(p.observedAt) }} · {{ p.location }}</span>
           </a>
+          <app-favorite-button [pollution]="p" />
           <app-button
             variant="danger"
             [loading]="deletingId() === p.id"
